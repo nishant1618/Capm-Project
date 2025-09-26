@@ -1,0 +1,120 @@
+############################################
+# Customers
+############################################
+
+### Get all customers
+GET http://localhost:4004/service/capmPracticeService/Customers
+Accept: application/json
+
+### Get a specific customer by ID
+GET http://localhost:4004/service/capmPracticeService/Customers/117cd769-dcc3-4553-bde5-88e73a036bb7
+Accept: application/json
+
+### Create a new customer
+POST http://localhost:4004/service/capmPracticeService/Customers
+Content-Type: application/json
+
+{
+  "CustomerName": "Nishant",
+  "Contact": "9876543210"
+}
+
+### Update a customer (PUT - full replace)
+PUT http://localhost:4004/service/capmPracticeService/Customers/5c9805df-13c7-42b3-bc63-d05a3aaec59d
+Content-Type: application/json
+
+{
+  "CustomerName": "Nishant Kumar",
+  "Contact": "71234567898998"
+}
+
+### Partial update a customer (PATCH)
+PATCH http://localhost:4004/service/capmPracticeService/Customers/11111111-1111-1111-1111-111111111111
+Content-Type: application/json
+
+{
+  "Contact": "9000000000"
+}
+
+### Delete a customer
+DELETE http://localhost:4004/service/capmPracticeService/Customers/11111111-1111-1111-1111-111111111111
+
+
+
+############################################
+# Orders
+############################################
+
+### Get all orders
+GET http://localhost:4004/service/capmPracticeService/Orders
+Accept: application/json
+
+### Create a new order (linked to a customer)
+POST http://localhost:4004/service/capmPracticeService/Orders
+Content-Type: application/json
+
+{
+  "grossamount": 1200.50,
+  "Currency": "USD",
+  "customer_Id": "117cd769-dcc3-4553-bde5-88e73a036bb7"
+}
+
+### Update an order (PUT)
+PUT http://localhost:4004/service/capmPracticeService/Orders/22222222-2222-2222-2222-222222222222
+Content-Type: application/json
+
+{
+  "grossamount": 1500.75,
+  "Currency": "USD",
+  "customer_Id": "117cd769-dcc3-4553-bde5-88e73a036bb7"
+}
+
+### Partial update an order (PATCH)
+PATCH http://localhost:4004/service/capmPracticeService/Orders/22222222-2222-2222-2222-222222222222
+Content-Type: application/json
+
+{
+  "grossamount": 2000.00
+}
+
+### Delete an order
+DELETE http://localhost:4004/service/capmPracticeService/Orders/117cd769-dcc3-4553-bde5-88e73a036bb7
+
+
+
+############################################
+# OrderItems
+############################################
+
+### Get all order items
+GET http://localhost:4004/service/capmPracticeService/OrderItems
+Accept: application/json
+
+### Create a new order item (linked to an order)
+POST http://localhost:4004/service/capmPracticeService/OrderItems
+Content-Type: application/json
+
+{
+  "product": "Mobile",
+  "order_Id": "ce25514c-b483-4290-88b8-12c0120abcd7"
+}
+
+### Update an order item (PUT)
+PUT http://localhost:4004/service/capmPracticeService/OrderItems/48d3b30d-8f40-4041-af42-1ea32b06220e
+Content-Type: application/json
+
+{
+  "product": "Smartphone",
+  "Id": "ce25514c-b483-4290-88b8-12c0120abcd7"
+}
+
+### Partial update an order item (PATCH)
+PATCH http://localhost:4004/service/capmPracticeService/OrderItems/48d3b30d-8f40-4041-af42-1ea32b06220e
+Content-Type: application/json
+
+{
+  "product": "Tablet"
+}
+
+### Delete an order item
+DELETE http://localhost:4004/service/capmPracticeService/OrderItems/33333333-3333-3333-3333-333333333333
